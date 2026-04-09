@@ -1,0 +1,52 @@
+body {
+    font-family: sans-serif;
+    background: #222;
+    color: #eee;
+    text-align: center;
+    padding: 20px;
+}
+
+h2 {
+    margin: 10px 0;
+}
+
+.box {
+    max-width: 400px;
+    margin: auto;
+    background: #333;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+input,
+button {
+    padding: 8px;
+    font-size: 14px;
+    margin: 5px;
+}
+
+#msg {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.list {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 3px
+}
+
+.btn {
+    background: #4caf50;
+    color: #fff
+}
+
+.rst {
+    background: #f44336;
+    color: #fff
+}

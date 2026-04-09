@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="box">
+        <h2>Guess My Number!</h2>
+        <p>(Between 1 and 20)</p>
+        <input type="number" id="g" placeholder="Your guess" min="1" max="20">
+        <button class="btn" onclick="chk()">Check</button>
+        <p id="msg">Start guessing...</p>
+        <p>Attempts: <span id="att">0</span></p>
+        <p>Prev: <span id="prev">-</span></p>
+        <button class="rst" onclick="reset()">Again</button>
+    </div>
+
+    <script>
+        let num = Math.floor(Math.random() * 20) + 1
+        let tries = 0
+        let hist = []
+
+        function chk() {
+            let x = document.getElementById('g').value
+            if (!x) { alert('enter number'); return }
+            x = parseInt(x)
+            if (x < 1 || x > 20) { alert('only 1-20'); return }
+            tries++
+            hist.push(x)
+            document.getElementById('att').textContent = tries
+            document.getElementById('prev').textContent = hist.join(', ')
+            if (x == num) {
+                document.getElementById('msg').textContent = "🎉 Correct!"
+            } else if (x < num) {
+                document.getElementById('msg').textContent = "Too low!"
+            } else {
+                document.getElementById('msg').textContent = "Too high!"
+            }
+        }
+
+        function reset() {
+            num = Math.floor(Math.random() * 20) + 1
+            tries = 0
+            hist = []
+            document.getElementById('att').textContent = 0
+            document.getElementById('prev').textContent = '-'
+            document.getElementById('msg').textContent = "Start guessing..."
+            document.getElementById('g').value = ''
+        }
+    </script>
+</body>
+
+</html>
